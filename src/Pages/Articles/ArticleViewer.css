@@ -79,6 +79,18 @@
   margin-bottom: 16px;
   color: #ffffff;
 }
+
+.viewer-content ul, .viewer-content ol {
+  text-align: left;
+}
+
+.viewer-content a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--primary-accent);
+  text-underline-offset: 4px;
+}
+
 /* Responsive formatting for mobile readers */
 @media (max-width: 900px) {
   .viewer-title { font-size: 2.5rem; }
