@@ -1,4 +1,4 @@
-import resumePDF from '../../assets/Home_Page_Assets/Joshua_Zive_Resume-v4.pdf';
+import resumePDF from '../../assets/Home_Page_Assets/Joshua_Zive_Resume-v5.pdf';
 
 // Condensed from the resume. Update both together.
 const roles = [

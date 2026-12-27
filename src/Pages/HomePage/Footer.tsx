@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import resumePDF from '../../assets/Home_Page_Assets/Joshua_Zive_Resume-v4.pdf';
+import resumePDF from '../../assets/Home_Page_Assets/Joshua_Zive_Resume-v5.pdf';
 import './Footer.css';
 
 const EMAIL = 'zivejoshua7@gmail.com';
