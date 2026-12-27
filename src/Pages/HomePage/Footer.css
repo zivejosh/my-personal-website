@@ -1,80 +1,60 @@
 .site-footer {
-  border-top: 1px solid #333;
-  padding: 60px 0;
-  margin-top: 40px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+  margin-top: 56px;
+  padding-block: 56px;
 }
 
-.footer-column {
+.footer-row {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
 }
 
-.footer-branding {
-  gap: 24px;
+.site-footer h2 {
+  margin-bottom: 12px;
 }
 
-.footer-logo {
+.copy-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+  margin-top: 20px;
 }
 
-.footer-logo span {
-  color: var(--primary-accent);
-  font-weight: 700;
-  font-size: 1.25rem;
+.site-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.footer-links {
+.site-footer li a {
+  display: inline-block;
+  padding-block: 6px;
+}
+
+.signoff {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.footer-links a {
-  font-size: 0.95rem;
-}
-
-.footer-title {
-  color: #ffffff;
-  font-weight: bold;
-  margin-bottom: 24px;
-  font-size: 1.1rem;
-}
-
-.social-icons {
-  display: flex;
-  gap: 16px;
-}
-
-.social-icon {
-  width: 48px; /* New size for the circular background */
-  height: 48px; /* New size for the circular background */
-  background-color: var(--bg-card);
-  border-radius: 50%;
-  transition: background-color 0.2s ease;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
   align-items: center;
-  border: 2px solid var(--primary-accent);
+  gap: 4px 24px;
+  width: 100%;
 }
 
-.social-icon:hover {
-  background-color: #ffffff;
+.signature {
+  color: var(--ochre);
+  font-family: var(--hand);
+  font-size: 4rem;
+  line-height: 1;
 }
 
-@media (max-width: 900px) {
-  .site-footer {
-    grid-template-columns: 1fr 1fr;
+@media (prefers-reduced-motion: no-preference) {
+  .signature {
+    clip-path: inset(-20% 100% -20% -10%);
   }
-}
 
-@media (max-width: 600px) {
-  .site-footer {
-    grid-template-columns: 1fr;
+  .signed .signature {
+    clip-path: inset(-20% -10% -20% -10%);
+    transition: clip-path 0.9s ease-in-out 0.2s;
   }
 }

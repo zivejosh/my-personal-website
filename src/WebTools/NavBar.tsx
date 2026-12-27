@@ -1,131 +1,52 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import avatar from '../assets/Home_Page_Assets/Josh_Zive_Avatar.webp';
 import './NavBar.css';
-import profileImage from '../assets/Home_Page_Assets/Josh_Zive_NoBackground.png';
-import { NavLink, Link } from 'react-router-dom';
-import { CopyIcon, CheckIcon } from './Icons';
 
 function NavBar() {
-  const [isWidgetVisible, setIsWidgetVisible] = useState(false);
-  const [isCopied, setIsCopied] = useState(false);
-  const [animationClass, setAnimationClass] = useState('');
-  const email = 'zivejoshua7@gmail.com';
-  const [hideTimeoutId, setHideTimeoutId] = useState<number | null>(null);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [menuAnimationClass, setMenuAnimationClass] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const close = () => setIsOpen(false);
 
-  const openMenu = () => {
-    setIsMenuOpen(true);
-    setMenuAnimationClass('slide-in-down');
-  };
-
-  const closeMenu = () => {
-    setMenuAnimationClass('slide-out-up');
-    setTimeout(() => {
-      setIsMenuOpen(false);
-    }, 300); // Animation duration should match CSS
-  };
-
-  const toggleMenu = () => {
-    if (isMenuOpen) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
-  };
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(email).then(() => {
-      setIsCopied(true);
-      setTimeout(() => {
-        setIsCopied(false);
-      }, 2000); // Reset after 2 seconds
-    });
-  };
-
-  const startHideTimer = () => {
-    const id = setTimeout(() => {
-      hideWidget();
-    }, 200); // Small delay to allow moving between button and widget
-    setHideTimeoutId(id);
-  };
-
-  const clearHideTimer = () => {
-    if (hideTimeoutId) {
-      clearTimeout(hideTimeoutId);
-      setHideTimeoutId(null);
-    }
-  };
-
-  const showWidget = () => {
-    setIsWidgetVisible(true);
-    setAnimationClass('fade-in-slide-up');
-    clearHideTimer(); // Clear any pending hide timer when showing the widget
-  };
-
-  const hideWidget = () => {
-    setAnimationClass('fade-out-slide-down');
-    setTimeout(() => {
-      setIsWidgetVisible(false);
-      setAnimationClass(''); // Reset animation class after animation
-    }, 300); // Duration of the fade-out-slide-down animation
-  };
-
-  const handleContactClick = () => {
-    if (isWidgetVisible) {
-      hideWidget();
-    } else {
-      showWidget();
-    }
-  };
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
 
   return (
-    <header className="site-header">
-      <div className="branding mobile-menu-trigger" onClick={toggleMenu}>
-                <img src={profileImage} alt="Joshua Zive" className="avatar" />
-        <div className="branding-text">
-          <strong>Joshua Zive</strong> | Code & Commentary
-        </div>
-      </div>
-      <ul className="nav-links">
-        <li><NavLink to="/" end className={({ isActive }) => isActive ? "active" : ""}>Home</NavLink></li>
-        <li><NavLink to="/articles" className={({ isActive }) => isActive ? "active" : ""}>Articles</NavLink></li>
-        <li><Link to="/#topics">Topics</Link></li>
-      </ul>
-      <div className="contact-container">
+    <header className="site-header glass">
+      <div className="wrap header-row">
+        <Link to="/" className="branding" onClick={close}>
+          <img src={avatar} alt="" width="40" height="40" className="avatar" />
+          Joshua Zive
+        </Link>
         <button
-          onClick={handleContactClick}
-          onMouseEnter={clearHideTimer}
-          onMouseLeave={startHideTimer}
-          className="btn-primary"
+          ref={toggleRef}
+          type="button"
+          className="btn menu-toggle"
+          aria-expanded={isOpen}
+          aria-controls="site-nav"
+          onClick={() => setIsOpen(!isOpen)}
         >
-          CONTACT ME
+          {isOpen ? 'Close' : 'Menu'}
         </button>
-        {isWidgetVisible && (
-          <div
-            className={`contact-widget ${animationClass}`}
-            onMouseEnter={clearHideTimer}
-            onMouseLeave={startHideTimer}
-            onClick={hideWidget} // Widget animates out when clicked anywhere on it
-          >
-            <span className="email-text">{email}</span>
-            <button
-              onClick={(e) => { e.stopPropagation(); handleCopy(); }} // Prevent widget from closing when copy button is clicked
-              className="btn-copy"
-            >
-              {isCopied ? <CheckIcon className="check-icon" /> : <CopyIcon />}
-            </button>
-          </div>
-        )}
-      </div>
-      {isMenuOpen && (
-        <nav className={`mobile-nav-menu ${menuAnimationClass}`}>
+        <nav id="site-nav" aria-label="Main" className={isOpen ? 'site-nav open' : 'site-nav'}>
           <ul>
-            <li><NavLink to="/" end onClick={closeMenu} className={({ isActive }) => isActive ? "active" : ""}>Home</NavLink></li>
-            <li><NavLink to="/articles" onClick={closeMenu} className={({ isActive }) => isActive ? "active" : ""}>Articles</NavLink></li>
-            <li><Link to="/#topics" onClick={closeMenu}>Topics</Link></li>
+            <li><NavLink to="/" end onClick={close}>Home</NavLink></li>
+            <li><Link to="/#projects" onClick={close}>Projects</Link></li>
+            <li><Link to="/#experience" onClick={close}>Experience</Link></li>
+            <li><NavLink to="/articles" onClick={close}>Articles</NavLink></li>
+            <li><Link to={{ hash: 'contact' }} className="btn btn-primary" onClick={close}>Contact</Link></li>
           </ul>
         </nav>
-      )}
+      </div>
     </header>
   );
 }

@@ -1,90 +1,263 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
-
-:root {
-  --bg-color: #1a1a1a;
-  --bg-card: #262626;
-  --primary-accent: #A2005D;
-  --secondary-accent: #f3f4f6;
-  --text-primary: #f3f4f6;
-  --text-secondary: #9ca3af;
-  --border-radius: 12px;
+/* The flannel runs up behind the glass header */
+.hero {
+  margin-top: calc(var(--header-height) * -1);
+  padding-block: calc(var(--header-height) + 40px) 40px;
 }
 
-/* Base Reset & Globals */
-.app-container {
-  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  background-color: var(--bg-color);
-  background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg' stroke='%23252525' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M30,80 C30,30 90,30 90,80 C90,100 80,90 75,100 C70,90 60,100 55,90 C50,100 40,90 35,100 C30,90 30,80 30,80 Z'/%3E%3Ccircle cx='50' cy='55' r='3' fill='%23252525'/%3E%3Ccircle cx='70' cy='55' r='3' fill='%23252525'/%3E%3Cpath d='M55,70 Q60,75 65,70'/%3E%3Cpath d='M170,60 Q200,30 230,60 Q200,90 170,60 Z'/%3E%3Ccircle cx='200' cy='60' r='10'/%3E%3Ccircle cx='200' cy='60' r='3' fill='%23252525'/%3E%3Cpath d='M200,20 v5 M200,95 v5 M160,60 h-5 M245,60 h-5'/%3E%3Cpath d='M310,80 Q320,30 340,60 T370,40'/%3E%3Ccircle cx='370' cy='40' r='6'/%3E%3Ccircle cx='372' cy='38' r='1' fill='%23252525'/%3E%3Cpath d='M375,40 L382,42'/%3E%3Ccircle cx='130' cy='160' r='20'/%3E%3Cpath d='M95,170 Q130,190 165,150'/%3E%3Cpath d='M105,165 Q130,140 155,155'/%3E%3Ccircle cx='125' cy='155' r='2' fill='%23252525'/%3E%3Ccircle cx='140' cy='165' r='1' fill='%23252525'/%3E%3Ccircle cx='270' cy='160' r='18'/%3E%3Cpath d='M270,135 v-5 M270,185 v5 M245,160 h-5 M295,160 h5 M252,142 l-4,-4 M288,178 l4,4 M252,178 l-4,4 M288,142 l4,-4'/%3E%3Ccircle cx='263' cy='155' r='2' fill='%23252525'/%3E%3Ccircle cx='277' cy='155' r='2' fill='%23252525'/%3E%3Cpath d='M263,165 Q270,172 277,165'/%3E%3Crect x='35' y='240' width='50' height='40' rx='8'/%3E%3Cpath d='M50,240 L40,225 M70,240 L80,225'/%3E%3Ccircle cx='40' cy='225' r='3'/%3E%3Ccircle cx='80' cy='225' r='3'/%3E%3Ccircle cx='50' cy='255' r='2' fill='%23252525'/%3E%3Ccircle cx='70' cy='255' r='2' fill='%23252525'/%3E%3Cpath d='M55,265 h10'/%3E%3Cpath d='M200,260 m0,-5 a5,5 0 1,1 -5,5 a10,10 0 1,1 15,-10 a15,15 0 1,1 -25,15 a20,20 0 1,1 35,-20 a25,25 0 1,1 -45,25'/%3E%3Cpath d='M340,230 L360,250 L340,290 L320,250 Z'/%3E%3Cpath d='M340,230 L340,290 M320,250 L360,250 M328,242 L352,242'/%3E%3Cpath d='M365,235 v-5 M370,230 h-5'/%3E%3Cpath d='M105,340 h50 v40 h-50 z'/%3E%3Cpath d='M105,360 l10,-10 l10,10 l10,-10 l10,10 l10,-10'/%3E%3Ccircle cx='120' cy='350' r='3' fill='%23252525'/%3E%3Ccircle cx='140' cy='350' r='3' fill='%23252525'/%3E%3Cpath d='M245,360 C245,330 295,330 295,360 Z'/%3E%3Cpath d='M260,360 v20 h20 v-20'/%3E%3Ccircle cx='260' cy='345' r='3'/%3E%3Ccircle cx='280' cy='350' r='4'/%3E%3Ccircle cx='270' cy='355' r='2'/%3E%3C/svg%3E");
-  background-size: 400px 400px;
-  background-attachment: fixed;
-  color: var(--text-primary);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+.hero-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 64px;
 }
 
-.layout-container {
-  padding: 0 40px;
+.hero h1 {
+  font-size: clamp(2.5rem, 1.6rem + 3.2vw, 4.25rem);
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.hero p {
+  max-width: 46ch;
+  margin-block: 28px 36px;
+  font-size: 1.1875rem;
+}
+
+.hero .btn:not(.btn-primary) {
+  background: var(--bg);
+}
+
+.annotated-photo {
+  display: block;
   width: 100%;
-  box-sizing: border-box;
+  overflow: visible;
 }
 
-a {
-  text-decoration: none;
-  color: var(--text-secondary);
-  transition: color 0.2s ease;
+.annotated-photo path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-a:hover {
-  color: var(--primary-accent);
+.note-line {
+  stroke: var(--ochre);
+  stroke-width: 5;
 }
 
-h1, h2, h3, h4, h5, h6 {
+.note-shadow {
+  stroke: rgb(0 0 0 / 0.55);
+  stroke-width: 11;
+}
+
+.annotated-photo text {
+  fill: var(--ochre);
+  font-family: var(--hand);
+  font-size: 58px;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px 72px;
+}
+
+.featured h2 {
+  font-size: clamp(2rem, 1.5rem + 1.9vw, 3rem);
+}
+
+.featured p {
+  max-width: 52ch;
+  margin-top: 20px;
+}
+
+.featured .actions {
+  margin-top: 32px;
+}
+
+.tori-link {
+  gap: 10px;
+}
+
+.tori-link img {
+  border-radius: 6px;
+}
+
+/* A toy file manager */
+.tidy {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.tidy-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tidy-bar .btn {
+  min-width: 112px;
+  min-height: 44px;
+}
+
+.tidy-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 20px;
+  min-height: 316px;
+  padding: 20px;
+}
+
+.tidy-body > .files {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1fr;
+  align-content: space-between;
+  gap: 10px 20px;
+}
+
+.folder strong {
+  color: var(--ochre);
+}
+
+.files {
   margin: 0;
-  color: var(--text-primary);
+  padding: 0;
+  list-style: none;
 }
 
-p {
+.folder .files {
+  margin-top: 6px;
+  padding-left: 14px;
+  border-left: 1px solid var(--border);
+}
+
+.files li {
+  width: fit-content;
+  overflow-wrap: anywhere;
+}
+
+/* The mess: files lying around at odd offsets */
+.tidy-body > .files li {
+  align-self: start;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: var(--surface-high);
+}
+
+.tidy-body > .files li:nth-child(3n + 1) { margin-left: 18px; rotate: -2deg; }
+.tidy-body > .files li:nth-child(3n + 2) { margin-top: 12px; rotate: 1.5deg; }
+.tidy-body > .files li:nth-child(4n) { margin-left: 34px; rotate: 3deg; }
+
+.tidy > p {
+  max-width: none;
   margin: 0;
-  color: var(--text-secondary);
-  line-height: 1.6;
+  padding: 0 20px 18px;
 }
 
-button {
-  cursor: pointer;
-  border: none;
-  font-family: inherit;
-  transition: opacity 0.2s ease;
+/* Only the files animate, not the whole page */
+:root {
+  view-transition-name: none;
 }
 
-button:hover {
-  opacity: 0.9;
+::view-transition-group(*) {
+  animation-duration: 0.45s;
 }
 
-/* Shared components used across multiple sections (Avatar, Buttons) */
-.avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #A2005D, var(--primary-accent));
-  border: 3px solid #ffffff;
-  box-sizing: border-box;
-  object-fit: cover;
-  object-position: center top;
+.section-lead {
+  max-width: 24ch;
+  margin-bottom: 40px;
+  font-family: var(--slab);
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.1;
 }
 
-.btn-primary {
-  background-color: var(--primary-accent);
-  color: #ffffff;
-  padding: 10px 24px;
-  border-radius: var(--border-radius);
-  font-weight: bold;
-  font-size: 0.9rem;
+.roles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* Responsiveness */
-@media (max-width: 600px) {
-  .layout-container {
-    padding: 0 20px;
+.roles li {
+  display: grid;
+  grid-template-columns: 180px 1fr 1.1fr;
+  gap: 8px 32px;
+  padding-block: 24px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 800px) {
+  .hero-row,
+  .featured,
+  .roles li {
+    grid-template-columns: minmax(0, 1fr);
   }
+
+  .hero-row {
+    gap: 32px;
+  }
+}
+
+/* Opening sequence, played once: the lights come up, then the notes get written in. */
+.lights-off {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lights-off {
+    animation: lights-on 0.9s ease-out backwards;
+  }
+
+  .note { --start: 0.9s; }
+  .note ~ .note { --start: 1.6s; }
+  .note ~ .note ~ .note { --start: 2.1s; }
+
+  .annotated-photo text {
+    animation: write 0.5s ease-in-out var(--start) backwards;
+  }
+
+  .note path:not(.note-head) {
+    stroke-dasharray: 1;
+    animation: draw 0.4s ease-in-out calc(var(--start) + 0.4s) backwards;
+  }
+
+  .note .note-head {
+    animation: appear 0.12s calc(var(--start) + 0.78s) backwards;
+  }
+
+  /* Tori's files leave one after another */
+  ::view-transition-group(file-1) { animation-delay: 0.05s; }
+  ::view-transition-group(file-2) { animation-delay: 0.1s; }
+  ::view-transition-group(file-3) { animation-delay: 0.15s; }
+  ::view-transition-group(file-4) { animation-delay: 0.2s; }
+  ::view-transition-group(file-5) { animation-delay: 0.25s; }
+  ::view-transition-group(file-6) { animation-delay: 0.3s; }
+  ::view-transition-group(file-7) { animation-delay: 0.35s; }
+}
+
+@keyframes lights-on {
+  from { opacity: 0.85; }
+  35% { opacity: 0.6; }
+}
+
+@keyframes write {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to { clip-path: inset(-20% 0 -20% 0); }
+}
+
+@keyframes draw {
+  from { opacity: 0; stroke-dashoffset: 1; }
+  1% { opacity: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
 }

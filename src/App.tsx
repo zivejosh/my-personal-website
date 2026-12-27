@@ -1,24 +1,42 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
 import HomePage from './Pages/HomePage/HomePage';
-import './App.css';
-
 import Articles from './Pages/Articles/Articles';
-import ArticleViewer from './Pages/Articles/ArticleViewer';
+import NotFound from './Pages/NotFound';
+import Footer from './Pages/HomePage/Footer';
+import NavBar from './WebTools/NavBar';
 import ScrollToTop from './WebTools/ScrollToTop';
+
+// Loaded on demand so the markdown renderer isn't part of the first page load.
+const ArticleViewer = lazy(() => import('./Pages/Articles/ArticleViewer'));
+
+function Layout() {
+  return (
+    <>
+      <a href="#main" className="skip-link btn">Skip to content</a>
+      <NavBar />
+      <main id="main" tabIndex={-1}>
+        <Suspense fallback={<p className="wrap page-intro muted">Loading…</p>}>
+          <Outlet />
+        </Suspense>
+      </main>
+      <Footer />
+    </>
+  );
+}
 
 function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
       <Routes>
-        {/* When the URL is exactly "/", show the HomePage */}
-        <Route path="/" element={<HomePage />} />
-        
-        {/* When the URL is "/articles", show the fully built Articles page */}
-        <Route path="/articles" element={<Articles />} />
-        
-        {/* Dynamic route to display a single article based on its ID */}
-        <Route path="/articles/:id" element={<ArticleViewer />} />
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/articles" element={<Articles />} />
+          {/* Splat, because article IDs can include folders */}
+          <Route path="/articles/*" element={<ArticleViewer />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );

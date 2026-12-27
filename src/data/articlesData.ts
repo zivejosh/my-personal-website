@@ -1,9 +1,12 @@
 import fm from 'front-matter';
+import { formatArticleDate, parseArticleDate } from './articleDate';
 
 export interface Article {
   id: string;
   title: string;
   date: string;
+  /** Milliseconds since the epoch, used for sorting. 0 when there is no usable date. */
+  timestamp: number;
   author: string;
   category: string;
   excerpt: string;
@@ -86,6 +89,7 @@ const articleImagesMap: Record<string, Record<string, string>> = Object.entries(
 export const articlesStack: Article[] = Object.entries(markdownModules).map(([filepath, rawContent]) => {
   const id = getArticleIdFromPath(filepath);
   const { attributes, body } = fm<Partial<Article>>(rawContent);
+  const timestamp = parseArticleDate(attributes.date);
   const imagesForThisArticle = articleImagesMap[id] || {};
   
   let finalImageUrl: string | undefined;
@@ -141,7 +145,8 @@ export const articlesStack: Article[] = Object.entries(markdownModules).map(([fi
   return {
     id,
     title: attributes.title || 'Untitled',
-    date: attributes.date || 'No Date',
+    date: timestamp ? formatArticleDate(timestamp) : String(attributes.date ?? 'No date'),
+    timestamp,
     author: attributes.author || 'Joshua Zive',
     category: attributes.category || 'UNCATEGORIZED',
     excerpt: attributes.excerpt || '',
@@ -151,4 +156,4 @@ export const articlesStack: Article[] = Object.entries(markdownModules).map(([fi
 });
 
 // 4. Sort articles by date, newest first.
-articlesStack.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+articlesStack.sort((a, b) => b.timestamp - a.timestamp);

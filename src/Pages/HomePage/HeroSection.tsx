@@ -1,37 +1,23 @@
-import { motion } from 'framer-motion';
-import heroImage from '../../assets/Home_Page_Assets/Josh_Zive_BuildingPC.PNG';
-import './HeroSection.css';
+import resumePDF from '../../assets/Home_Page_Assets/Joshua_Zive_Resume-v4.pdf';
+import AnnotatedPhoto from './AnnotatedPhoto';
 
 function HeroSection() {
   return (
-    <motion.section 
-      className="hero-section"
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-    >
-      <div className="hero-copy">
-        <h1>
-          <span style={{ fontWeight: 400 }}>Hi I'm </span>
-          Joshua Zive
-          <span style={{ fontWeight: 400 }}>, Welcome to my Digital Board</span>
-        </h1>
-        <p>A personal bulletin board for technical insights, project updates, industry comments, and latest reflections.</p>
-        <motion.a
-          href="https://github.com/zivejosh"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-primary"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          EXPLORE MY PROJECTS
-        </motion.a>
+    <section className="hero flannel">
+      <div className="wrap hero-row">
+        <div>
+          <h1><span>I'm Josh Zive.</span> I build software, and sometimes the computer it runs on.</h1>
+          <p>
+            I study computer science and math at Queen's University. I make open source tools and write about technology, security, and personal growth.
+          </p>
+          <div className="actions">
+            <a href={resumePDF} target="_blank" rel="noopener noreferrer" className="btn btn-primary">View my resume</a>
+            <a href="https://github.com/zivejosh" className="btn">See my GitHub</a>
+          </div>
+        </div>
+        <AnnotatedPhoto />
       </div>
-      <div className="hero-visual">
-        <img src={heroImage} alt="Josh Zive Building a PC" className="hero-image" />
-      </div>
-    </motion.section>
+    </section>
   );
 }
 

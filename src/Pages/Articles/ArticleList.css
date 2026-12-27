@@ -1,0 +1,49 @@
+.article-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 68ch);
+  gap: 8px 32px;
+  padding-block: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.article-row :is(h2, h3) {
+  margin-bottom: 8px;
+  font-size: 1.625rem;
+}
+
+.article-row a {
+  text-decoration-color: transparent;
+}
+
+.article-row:hover a {
+  text-decoration-color: var(--accent-line);
+}
+
+/* Makes the whole row clickable while keeping a single link for assistive tech. */
+.article-row a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.article-row a:focus-visible {
+  outline: none;
+}
+
+.article-row a:focus-visible::after {
+  outline: 3px solid var(--accent-line);
+  outline-offset: -3px;
+}
+
+@media (max-width: 720px) {
+  .article-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

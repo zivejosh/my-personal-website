@@ -1,24 +1,30 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { useLocation, useNavigationType } from 'react-router-dom';
 
 export default function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const navigationType = useNavigationType();
+  const previousPath = useRef(pathname);
 
   useEffect(() => {
-    // If there is no hash in the URL, scroll directly to the top
-    if (!hash) {
-      window.scrollTo(0, 0);
-    } else {
-      // If there is a hash (e.g., #topics), wait a tiny fraction of a second 
-      // to guarantee the page has rendered, then scroll smoothly to that element.
-      setTimeout(() => {
-        const element = document.getElementById(hash.substring(1));
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 0);
-    }
-  }, [pathname, hash]);
+    const pageChanged = previousPath.current !== pathname;
+    previousPath.current = pathname;
 
-  return null; // This component doesn't render any HTML
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+      return;
+    }
+
+    // Back and forward keep the scroll position the browser restores.
+    if (navigationType !== 'POP') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // Move focus to the new page so keyboard and screen reader users start there.
+    if (pageChanged) {
+      document.getElementById('main')?.focus({ preventScroll: true });
+    }
+  }, [pathname, hash, key, navigationType]);
+
+  return null;
 }
